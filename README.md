@@ -17,3 +17,24 @@
 - Configure the UI to call the API at `http://api:8000` from inside Compose; use the Compose service name, not `localhost`.
 - Start the full stack from the project root with `docker compose up --build`.
 - Verify the UI prediction, API docs at `http://localhost:8000/docs`, and inference records in PostgreSQL.
+
+## Quick Start (Docker Compose)
+
+1. Ensure `api/.env` exists (copy from `api/.env.example` if needed):
+   ```powershell
+   Copy-Item api/.env.example api/.env
+   ```
+2. Build and start all services (`db`, `api`, `ui`) from the project root:
+   ```powershell
+   docker compose up --build
+   ```
+
+## Verification
+
+- **Streamlit UI:** Open <http://localhost:8501>, enter the four Iris measurements, and click **Predict Species**.
+- **FastAPI Docs:** Open <http://localhost:8000/docs> and test `POST /predict`.
+- **PostgreSQL Inference Logs:** Run:
+  ```powershell
+  docker compose exec db psql -U postgres -d iris -c "SELECT * FROM inferences;"
+  ```
+
